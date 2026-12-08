@@ -41,7 +41,6 @@ def init_db():
 
 init_db()
 
-# --- 1. HANDLE QR SCAN REDIRECT (?go=<code>) ---
 params = st.query_params
 if "go" in params:
     code = params["go"]
@@ -66,19 +65,15 @@ if "go" in params:
         st.error("Invalid or expired GoCode QR link.")
         st.stop()
 
-# --- 2. MAIN GOCODE ANALYTICS DASHBOARD ---
 st.title("GoCode — Dynamic QR & Analytics Platform")
 
 with st.sidebar:
     st.header("Settings")
     app_url = st.text_input(
         "Your Deployed App URL",
-        value="https://gocode.streamlit.app",
-        help="Streamlit Cloud-la deploy panna apram kidaikira live URL-a inga podunga.",
+        value="https://git-enwgsy2mimokelfnqpvhhq.streamlit.app",
     )
-    st.caption("Local test-ku `http://localhost:8501` use pannalaam.")
 
-# Create QR Form
 with st.expander("Create New GoCode QR", expanded=True):
     c1, c2, c3, c4 = st.columns([2, 3, 1.5, 1.5])
     title = c1.text_input("Campaign Title", placeholder="College Event QR")
@@ -106,7 +101,6 @@ db = get_db()
 qrs = db.execute("SELECT * FROM qr_codes ORDER BY id DESC").fetchall()
 scans = db.execute("SELECT * FROM scan_events ORDER BY id DESC").fetchall()
 
-# Top 4 KPIs
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Total QRs", len(qrs))
 k2.metric("Total Scans", len(scans))
@@ -115,7 +109,6 @@ k4.metric("Mobile Scans", sum(1 for s in scans if s["device_info"] in ("iPhone/i
 
 st.divider()
 
-# Charts Row
 ch1, ch2 = st.columns(2)
 with ch1:
     st.subheader("Scans by Device")
@@ -140,7 +133,6 @@ with ch2:
 
 st.divider()
 
-# Manage & Download QR Codes + Live Edit
 st.subheader("Your GoCode Links")
 for q in qrs:
     col1, col2, col3, col4 = st.columns([2.5, 1.2, 2.5, 1.3])
